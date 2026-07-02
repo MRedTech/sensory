@@ -1820,8 +1820,12 @@
           const result = await res.json();
           document.body.style.cursor = 'default';
           
+          if (result.manual) {
+            throw new Error(result.message || "OCR service is temporarily unavailable. Please enter details manually.");
+          }
+
           if (result.error) {
-            throw new Error("AI Message: " + result.message);
+            throw new Error(result.message || "OCR service is temporarily unavailable. Please enter details manually.");
           }
 
           // Continue only if Gemini returned a name or an ID number.
@@ -1956,8 +1960,12 @@
             const result = await res.json();
             document.body.style.cursor = 'default';
 
+            if (result.manual) {
+              throw new Error(result.message || "OCR service is temporarily unavailable. Please enter details manually.");
+            }
+
             if (result.error) {
-              throw new Error("AI Message: " + result.message);
+              throw new Error(result.message || "OCR service is temporarily unavailable. Please enter details manually.");
             }
 
             if (result.name) {
