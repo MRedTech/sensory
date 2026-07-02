@@ -1825,7 +1825,7 @@
           }
 
           if (result.error) {
-            throw new Error(result.message || "OCR service is temporarily unavailable. Please enter details manually.");
+            throw new Error("AI Message: " + result.message);
           }
 
           // Continue only if Gemini returned a name or an ID number.
@@ -1965,7 +1965,7 @@
             }
 
             if (result.error) {
-              throw new Error(result.message || "OCR service is temporarily unavailable. Please enter details manually.");
+              throw new Error("AI Message: " + result.message);
             }
 
             if (result.name) {
