@@ -11,6 +11,7 @@
   <link rel="dns-prefetch" href="//secure-entry-vision01.edreborn86.workers.dev">
 
   <link rel="stylesheet" href="./sweetalert2.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 
   <style>
     .fixed-header {
@@ -717,7 +718,7 @@
     }
 
     /* Consistent focus style (match search input) */
-    input:focus, select:focus, textarea:focus {
+    input:focus:not(.se-invalid-blink), select:focus:not(.se-invalid-blink), textarea:focus:not(.se-invalid-blink) {
       border: 1.6px solid var(--se-green-3) !important;
       background: #f6fff6 !important;
       outline: none !important;
@@ -1003,7 +1004,7 @@
     /* Required/invalid: red blink on submit (overrides green focus glow) */
     .se-invalid-blink, .se-invalid-blink:focus, .se-invalid-blink:focus-visible, .se-invalid-blink:invalid {
       border-color: rgba(231, 76, 60, .95) !important;
-      box-shadow: 0 0 0 2px rgba(231, 76, 60, .25), 0 0 0 5px rgba(231, 76, 60, .12) !important;
+      box-shadow: 0 0 0 2px rgba(231, 76, 60, .25), 0 0 0 5px rgba(231, 76, 60, .12);
       animation: seInvalidBlink 1s ease-in-out infinite;
     }
 
@@ -1182,46 +1183,690 @@
       .footer { font-size: 10px; }
     }
 
+    /* ==================================================
+       SE EMERALD GLASS — DELIVERY SENSORY V1.0
+       Presentation layer only. Existing rules and runtime retained.
+       ================================================== */
+    :root {
+      --eg-label: #438366;
+      --eg-ink: #26332d;
+      --eg-mint: #e8f2ed;
+      --eg-placeholder: #a7b2ad;
+      --eg-line: #d5e1d9;
+      --eg-green: #138151;
+      --eg-gloss: linear-gradient(180deg,#4bcf85 0%,#16975c 37%,#087f50 65%,#14925d 100%);
+      --eg-red: linear-gradient(180deg,#ff8989 0%,#e74545 38%,#c9262f 72%,#e74343 100%);
+      --eg-font: 'Plus Jakarta Sans','Google Sans','Google Sans Text',Roboto,Arial,sans-serif;
+    }
+    html, body, button, input, select, textarea, label,
+    h1, h2, h3, h4, h5, h6, .clock-bar, .header-gradient,
+    .tagline, .site-name, .menu-name, .search-mini-title,
+    .photo-label, .swal2-popup, .swal2-title, .swal2-html-container,
+    .swal2-confirm, .swal2-cancel, .footer, .watermark,
+    .call-btn-3d span, .capture-btn-3d {
+      font-family: var(--eg-font) !important;
+    }
+    body {
+      background: #D8EDE0;
+      color: var(--eg-ink);
+      padding-bottom: 32px;
+    }
+
+    /* Fixed emerald header is the background layer; glass form scrolls above it.
+       Existing syncHeaderOffset() still reserves the initial header height. */
+    .fixed-header {
+      z-index: 0;
+      box-sizing: border-box;
+      background: radial-gradient(ellipse at 96% -50%,#80cba5 0%,transparent 61%),
+                  linear-gradient(122deg,#145e43 0%,#0b8056 65%,#096348 100%) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 0 !important;
+      border-radius: 0;
+      box-shadow: 0 6px 18px rgba(23,99,67,.15) !important;
+      padding: 13px 0 22px;
+      color: #fff;
+    }
+    .fixed-header::after { display: none; }
+    .header-inner {
+      box-sizing: border-box;
+      max-width: 420px;
+      padding: 0 16px;
+    }
+    .clock-bar {
+      width: 100%;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      margin: 0 0 11px;
+      font-size: 11px;
+      line-height: 1.4;
+      font-weight: 700;
+      letter-spacing: .25px;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+    }
+    .brand-row { gap: 12px; align-items: center; }
+    .brand-logo {
+      width: 56px; height: 59px; flex: 0 0 56px;
+      border-radius: 16px;
+      padding: 3px;
+      box-sizing: border-box;
+      background: linear-gradient(160deg,#ffffff35,#0b543b44);
+      border: 1px solid #a5dfb94d;
+      box-shadow: inset 0 1px 2px #ffffff50,0 5px 10px #003a272f;
+      filter: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    /* Enlarge only the original SVG inside the unchanged glass frame. */
+    .brand-logo > img {
+      display: block;
+      flex: 0 0 125%;
+      width: 125%;
+      height: 125%;
+      object-fit: contain;
+      image-rendering: auto;
+    }
+    .brand-copy { min-width: 0; }
+    .title-width-wrap { display: block; }
+    .header-gradient {
+      background: none;
+      color: #fff;
+      -webkit-text-fill-color: #fff;
+      font-size: clamp(19px,5.6vw,25px);
+      font-weight: 800;
+      letter-spacing: -.35px;
+      line-height: 1.12;
+    }
+    .tagline {
+      color: #d5f4e4;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .7px;
+      margin-top: 5px;
+    }
+    .brand-meta-row {
+      margin-top: 11px;
+      padding-top: 9px;
+      border-top: 1px solid #ffffff36;
+      gap: 6px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .site-name, .menu-name {
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .35px;
+    }
+    .search-minicard, .top-action, #registrationForm, .image-container {
+      position: relative;
+      z-index: 1;
+    }
+    .search-minicard, #registrationForm {
+      background: rgba(255,255,255,.78);
+      backdrop-filter: blur(13px) saturate(1.16);
+      -webkit-backdrop-filter: blur(13px) saturate(1.16);
+      border: 1px solid rgba(255,255,255,.89);
+      border-radius: 22px;
+      box-shadow: 0 6px 17px #174a3420,0 1px 2px #102e1b08,inset 0 1px 1px #fff !important;
+      padding: 14px;
+    }
+    .search-minicard { margin-top: -9px; margin-bottom: 13px; }
+    .search-mini-title {
+      justify-content: flex-start;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--eg-label);
+      letter-spacing: .05px;
+      margin: 0 0 10px;
+    }
+    .se-search-wrap { position: relative; }
+    .se-search-icon {
+      position: absolute;
+      z-index: 1;
+      left: 13px;
+      top: 15px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--eg-label);
+      pointer-events: none;
+      box-sizing: border-box;
+    }
+    .se-search-icon::after {
+      content: '';
+      position: absolute;
+      left: 9px; top: 9px;
+      width: 7px; height: 2px;
+      background: var(--eg-label);
+      border-radius: 2px;
+      transform: rotate(45deg);
+      transform-origin: left;
+    }
+    label {
+      color: var(--eg-label);
+      font-size: 12px;
+      font-weight: 750;
+      line-height: 1.4;
+      margin-top: 11px;
+      letter-spacing: .1px;
+    }
+    #registrationForm > label:first-child { margin-top: 0; }
+    input, select, .search-mini-input {
+      min-height: 42px;
+      background-color: rgba(245,248,246,.91);
+      box-shadow: inset 0 2px 4px #2346300a,inset 0 -1px 1px #fff;
+      color: var(--eg-ink);
+      border: 1px solid var(--eg-line);
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 11px;
+      text-transform: uppercase;
+      outline-color: #2ba76b;
+    }
+    .search-mini-input {
+      padding-left: 34px;
+      margin: 0 0 11px;
+      border-radius: 15px;
+    }
+    input::placeholder, .search-mini-input::placeholder {
+      color: var(--eg-placeholder) !important;
+      opacity: .92;
+    }
+    select {
+      color: var(--eg-ink);
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 34px;
+      background-image: linear-gradient(45deg,transparent 50%,#438366 50%),linear-gradient(135deg,#438366 50%,transparent 50%) !important;
+      background-position: calc(100% - 17px) 50%,calc(100% - 12px) 50% !important;
+      background-size: 5px 5px,5px 5px !important;
+      background-repeat: no-repeat !important;
+    }
+    select.placeholder, select:required:invalid, select option[value=""] {
+      color: var(--eg-placeholder) !important;
+    }
+    select option { color: var(--eg-ink); text-transform: uppercase; }
+    input:focus:not(.se-invalid-blink), select:focus:not(.se-invalid-blink), textarea:focus:not(.se-invalid-blink), .search-mini-input:focus:not(.se-invalid-blink) {
+      border-color: #2ba76b !important;
+      background-color: #f3fff7 !important;
+      outline: none !important;
+      box-shadow: 0 0 0 3px rgba(43,167,107,.18),inset 0 1px 3px #174a340a !important;
+    }
+    select:required:invalid:not(:focus):not(.se-invalid-blink) {
+      box-shadow: inset 0 2px 4px #2346300a,inset 0 -1px 1px #fff;
+    }
+    /* Preserve the original invalid-state blink and ensure it always wins over focus. */
+    #registrationForm .se-invalid-blink,
+    #registrationForm .se-invalid-blink:focus,
+    #registrationForm .se-invalid-blink:focus-visible,
+    #registrationForm .se-invalid-blink:invalid {
+      border-color: rgba(231,76,60,.95) !important;
+      box-shadow: 0 0 0 2px rgba(231,76,60,.25),0 0 0 5px rgba(231,76,60,.12);
+      animation: seInvalidBlink 1s ease-in-out infinite;
+    }
+
+    .btn-3d:not(.se-photo-card), .swal2-confirm {
+      background: var(--eg-gloss) !important;
+      border: 1px solid #138151 !important;
+      border-radius: 16px !important;
+      box-shadow: inset 0 2px 3px #d9ffe786,inset 0 -2px 6px #005c3c48,0 4px 7px #157c4833 !important;
+      color: #fff !important;
+      font-weight: 800;
+      letter-spacing: .1px;
+      text-shadow: 0 1px 1px #125e36;
+    }
+    .search-mini-btn, .submit-3d {
+      box-sizing: border-box;
+      min-height: 46px;
+      font-size: 15px;
+      padding: 10px 22px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .search-mini-btn { margin: 0; }
+    .submit-3d { margin-top: 16px; margin-bottom: 0; }
+    .btn-3d:active, .swal2-confirm:active, .swal2-cancel:active {
+      transform: translateY(2px) scale(.99);
+    }
+    .btn-3d:disabled {
+      opacity: .75;
+      transform: none !important;
+      box-shadow: 0 3px 10px rgba(0,0,0,.1) !important;
+    }
+    .top-action { margin-bottom: 13px; }
+    .se-photo-card.btn-3d {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      box-sizing: border-box;
+      gap: 12px;
+      min-height: 82px;
+      padding: 10px 12px;
+      margin: 0;
+      border-radius: 22px;
+      background: linear-gradient(112deg,#e7f7edcf,#ffffffc7 64%) !important;
+      border: 1px solid rgba(255,255,255,.89);
+      box-shadow: 0 6px 17px #174a3420,inset 0 1px 1px #fff;
+      backdrop-filter: blur(13px) saturate(1.16);
+      -webkit-backdrop-filter: blur(13px) saturate(1.16);
+      color: var(--eg-label);
+      text-align: left;
+      letter-spacing: 0;
+    }
+    .se-photo-copy { flex: 1; min-width: 0; text-align: left; }
+    .se-photo-title {
+      display: block; color: var(--eg-label); font-size: 16px;
+      font-weight: 800; letter-spacing: 0; line-height: 1.35;
+    }
+    .se-photo-card .photo-label {
+      color: var(--eg-label);
+      font-size: 11px;
+      font-weight: 700;
+      margin: 3px 0 0;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .se-photo-arrow {
+      display: grid; place-items: center;
+      flex: 0 0 31px; height: 31px;
+      border-radius: 11px; background: #e4f4eb;
+    }
+    .se-photo-arrow::before {
+      content: ''; display: block; width: 7px; height: 7px;
+      border-right: 2px solid #0d7c53; border-top: 2px solid #0d7c53;
+      transform: rotate(45deg);
+    }
+    .se-camera-icon {
+      position: relative; display: grid; place-items: center;
+      width: 60px; height: 60px; flex: 0 0 60px;
+      border-radius: 17px;
+      background: linear-gradient(140deg,#e0faeb,#b8e2cb);
+      box-shadow: inset 0 1px 2px #fff,0 3px 6px #0b5e311c;
+    }
+    .se-camera-top {
+      position: absolute; width: 18px; height: 10px; top: 11px; left: 18px;
+      border-radius: 4px; background: linear-gradient(#caf5d9,#21975a);
+    }
+    .se-camera-body {
+      position: relative; width: 44px; height: 32px;
+      border-radius: 9px; box-sizing: border-box;
+      background: linear-gradient(155deg,#d4f3bd 0%,#59cb8a 18%,#169761 48%,#075739 100%);
+      border: 1px solid #429d69;
+      box-shadow: inset 0 1px 2px #edffe8,0 4px 4px #124b3a45;
+      transform: rotate(-8deg);
+    }
+    .se-camera-light {
+      position: absolute; right: 6px; top: 5px; width: 4px; height: 3px;
+      border-radius: 2px; background: #d9ffea; box-shadow: 0 0 3px #ddffe9;
+    }
+    .se-lens {
+      display: grid; place-items: center; position: absolute;
+      top: 4px; left: 10px; width: 24px; height: 24px; box-sizing: border-box;
+      background: linear-gradient(150deg,#eafff4,#749b87 44%,#25382f);
+      border: 1px solid #b9d9c5; border-radius: 50%; box-shadow: 0 2px 3px #1a4736;
+    }
+    .se-lens::after {
+      content: ''; width: 17px; height: 17px; border-radius: 50%;
+      background: radial-gradient(circle at 33% 24%,#c7ffdb 0%,#66b9a3 11%,#214a48 27%,#10232d 56%,#2e6866 78%,#101b27 100%);
+      box-shadow: inset 0 1px 2px #0005;
+    }
+    .phone-container { gap: 8px; margin-bottom: 12px; }
+    .phone-container input { flex: 1 1 0; min-width: 0; margin-right: 0; }
+    .call-btn-3d {
+      width: 44px; height: 44px; flex: 0 0 44px;
+      margin: 4px 0 0;
+      box-sizing: border-box;
+      border-radius: 14px;
+      border: 1px solid #d1ebdc;
+      background: linear-gradient(140deg,#e0faeb,#b8e2cb) !important;
+      box-shadow: inset 0 1px 2px #fff,0 3px 6px #0b5e3125;
+    }
+    .se-phone-icon {
+      display: grid; place-items: center;
+      width: 32px; height: 34px;
+      filter: drop-shadow(0 -1px 0 #e6fff0) drop-shadow(0 3px 2px #104d3866);
+    }
+    .se-handset {
+      display: block; width: 30px; height: 32px;
+      clip-path: path("M 4 2 C 6 1 8 1 9 3 L 12 8 C 13 10 12 11 10 12 L 8 14 C 10 18 13 21 17 23 L 19 20 C 20 19 22 19 23 20 L 28 23 C 30 24 30 27 28 29 C 25 32 20 31 15 28 C 7 23 1 15 0 8 C 0 5 1 3 4 2 Z");
+      background: linear-gradient(140deg,#dcffd9 0%,#9be6ac 11%,#54c986 23%,#209a62 47%,#0d754d 70%,#064a35 100%);
+    }
+    .image-container { border-radius: 18px; border-color: var(--eg-line); }
+
+    /* Camera UI: appearance only; camera, video, guideline and OCR panel geometry unchanged. */
+    .doc-pill.active {
+      background: var(--eg-gloss);
+      box-shadow: inset 0 2px 3px #d9ffe786,0 0 0 3px rgba(59,217,123,.18);
+    }
+    .close-cam-btn {
+      background: linear-gradient(180deg,#fff,#e5f1e9);
+      color: #24845c;
+      box-shadow: inset 0 1px 2px #fff,0 4px 8px #0005;
+      display: grid;
+      place-items: center;
+      box-sizing: border-box;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 0;
+      line-height: 1;
+    }
+    .close-cam-btn::before,
+    .close-cam-btn::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      background: currentColor;
+      pointer-events: none;
+    }
+    .close-cam-btn::before { transform: translate(-50%,-50%) rotate(45deg); }
+    .close-cam-btn::after { transform: translate(-50%,-50%) rotate(-45deg); }
+    .capture-btn-3d {
+      background: var(--eg-gloss) !important;
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+      box-shadow: inset 0 2px 3px #d9ffe786,inset 0 -2px 6px #005c3c48,0 4px 10px #157c4833;
+    }
+    .spinner, .loader {
+      border: 3px solid #ffffff45;
+      border-top-color: #fff;
+      border-right-color: #fff;
+    }
+
+    /* V1.6 anti-flicker: explicit container types, not transitional popup classes.
+       The container itself stays transparent. Only real modals have a dim/blur layer. */
+    .swal2-container {
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .swal2-container.se-modal-surface {
+      display: flex !important;
+      align-items: flex-end !important;
+      justify-content: center !important;
+      padding: 12px !important;
+      padding-bottom: max(12px,env(safe-area-inset-bottom)) !important;
+    }
+    .swal2-container.se-modal-surface::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: rgba(21,47,40,.38);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .swal2-container.se-modal-surface.swal2-backdrop-show::before {
+      opacity: 1;
+      animation: seModalBackdropIn .18s ease-out both;
+    }
+    .swal2-container.se-modal-surface.swal2-backdrop-hide::before {
+      opacity: 0;
+      animation: seModalBackdropOut .12s ease-in both;
+    }
+    @keyframes seModalBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes seModalBackdropOut { from { opacity: 1; } to { opacity: 0; } }
+    .swal2-container.se-toast-surface {
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .swal2-container.se-modal-surface .swal2-popup {
+      box-sizing: border-box;
+      position: relative;
+      z-index: 1;
+      width: min(100%,420px) !important;
+      max-width: 420px !important;
+      max-height: calc(100vh - 24px);
+      overflow-y: auto;
+      border: 1px solid #fff;
+      border-radius: 26px !important;
+      padding: 27px 19px 19px !important;
+      background: linear-gradient(180deg,#fff,#f5f9f6) !important;
+      color: var(--eg-ink) !important;
+      box-shadow: 0 12px 42px #08291f55 !important;
+      margin: 0 auto !important;
+    }
+    /* Only an expired search record gets the golden amber warning surface. */
+    .swal2-container.se-modal-surface .swal2-popup.se-record-expired {
+      background: #FFE8A3 !important;
+    }
+    .swal2-container.se-modal-surface .swal2-popup::before {
+      content: ''; position: absolute; top: 11px; left: 50%;
+      transform: translateX(-50%); width: 36px; height: 4px;
+      border-radius: 4px; background: #ccd8d0;
+      pointer-events: none;
+    }
+    .swal2-container.se-modal-surface .swal2-popup .swal2-title {
+      color: var(--eg-label) !important;
+      font-size: 20px !important; font-weight: 800 !important;
+      letter-spacing: -.3px !important;
+      text-align: center !important; line-height: 1.3 !important;
+      margin: 10px 0 7px !important; padding: 0 !important;
+    }
+    .swal2-container.se-modal-surface .swal2-popup .swal2-html-container {
+      color: var(--eg-ink) !important;
+      text-align: center !important; font-weight: 600 !important;
+      font-size: 13px !important; letter-spacing: 0 !important;
+      line-height: 1.5 !important;
+      padding: 0 !important; margin: 0 0 4px !important;
+      overflow-wrap: anywhere;
+      text-transform: none;
+    }
+    .swal2-container.se-modal-surface .swal2-popup .swal2-html-container > div[style*="text-align:left"],
+    .swal2-container.se-modal-surface .swal2-popup .swal2-html-container > div[style*="text-align: left"] {
+      text-align: center !important;
+    }
+    .swal2-container.se-modal-surface .swal2-popup .swal2-icon {
+      font-size: 11px;
+      margin: 4px auto 5px auto !important;
+      justify-self: center;
+      box-shadow: 0 3px 12px rgba(24,86,55,.09);
+    }
+    .swal2-container.se-modal-surface .swal2-popup .swal2-actions {
+      width: 100%; display: flex; gap: 10px;
+      margin: 14px 0 0 !important;
+      flex-wrap: nowrap;
+    }
+    .swal2-container.se-modal-surface .swal2-popup .swal2-actions .swal2-confirm,
+    .swal2-container.se-modal-surface .swal2-popup .swal2-actions .swal2-cancel {
+      flex: 1 1 0; min-width: 0; min-height: 46px;
+      margin: 0 !important; padding: 12px 8px !important;
+      border-radius: 16px !important; font-size: 14px !important;
+      font-weight: 800 !important; letter-spacing: 0 !important;
+      text-transform: uppercase;
+    }
+    .swal2-cancel {
+      background: var(--eg-red) !important;
+      color: #fff !important;
+      border: 1px solid #c43333 !important;
+      box-shadow: inset 0 2px 4px #ffffff66,0 4px 8px #a3242433 !important;
+      text-shadow: 0 1px 1px #9e242b;
+    }
+    /* Toasts are deliberately NOT bottom sheets. Preserve timers and near-field geometry. */
+    .swal2-popup.swal2-toast {
+      background: rgba(255,255,255,.91) !important;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 1px solid #f0f5f1;
+      border-radius: 14px !important;
+      color: var(--eg-ink) !important;
+      box-shadow: 0 8px 20px #153d2926 !important;
+    }
+    .swal2-container.se-toast-near .swal2-popup.swal2-toast {
+      width: 100% !important; max-width: 100% !important;
+    }
+    .swal2-popup.swal2-toast .swal2-title { color: var(--eg-label) !important; }
+    .footer { color: var(--eg-placeholder); font-weight: 700; letter-spacing: .7px; }
+
+    @media (max-width: 360px) {
+      .header-inner { padding-left: 12px; padding-right: 12px; }
+      .brand-row { gap: 8px; }
+      .brand-logo { width: 48px; height: 53px; flex-basis: 48px; }
+      .header-gradient { font-size: 19px; }
+      .tagline { font-size: 9px; letter-spacing: .5px; }
+      .site-name, .menu-name { font-size: 10px; letter-spacing: .2px; }
+      .se-photo-card .photo-label { font-size: 10px; }
+      .se-photo-card.btn-3d { gap: 8px; padding: 9px; }
+      .se-photo-arrow { flex-basis: 23px; height: 25px; }
+    }
+    /* Existing 620/720px form widths and tablet/desktop breakpoints stay intact. */
+    @media screen and (min-width: 760px) {
+      .header-inner { max-width: 1180px; padding-left: 20px; padding-right: 20px; }
+      .header-gradient { font-size: 25px; }
+      .search-minicard, #registrationForm { padding: 18px; }
+    }
+
+
+
+    /* ==================================================
+       SE EMERALD GLASS V1.2 — TABLET & DESKTOP RESPONSIVE
+       Preserve the V1.1 phone layout, single-column field order,
+       all IDs, JS logic, camera crop, OCR and modal behavior.
+       Native CSS sizes: no scaled canvas or transform:scale layout.
+       ================================================== */
+    @media screen and (min-width: 600px) {
+      .header-inner {
+        width: calc(100% - 40px);
+        max-width: 960px;
+        padding-left: 0;
+        padding-right: 0;
+      }
+      .search-minicard,
+      #registrationForm,
+      .image-container,
+      .top-action {
+        width: 100%;
+        max-width: 960px;
+      }
+      .brand-logo {
+        width: 64px;
+        height: 67px;
+        flex-basis: 64px;
+      }
+      .header-gradient { font-size: 28px; }
+      .clock-bar, .site-name, .menu-name { font-size: 13px; }
+      .tagline { font-size: 12px; }
+      .search-minicard, #registrationForm { padding: 20px; }
+      .search-mini-title { font-size: 18px; }
+      label { font-size: 14px; }
+      input, select, .search-mini-input {
+        min-height: 46px;
+        font-size: 16px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+      .search-mini-input { padding-left: 36px; }
+      .se-search-icon { top: 16px; }
+      .search-mini-btn, .submit-3d {
+        min-height: 48px;
+        font-size: 16px;
+      }
+      .se-photo-card.btn-3d {
+        min-height: 88px;
+        padding: 12px 17px;
+      }
+      .se-photo-title { font-size: 18px; }
+      .se-photo-card .photo-label { font-size: 12px; }
+      .footer { font-size: 11px; }
+      /* Show the existing image at its natural pixel dimensions where possible.
+         Do not upscale a small OCR photo just to fill the wider card.
+         Existing image ratio/crop and processed image data remain unchanged. */
+      .image-container img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+    @media screen and (min-width: 1024px) {
+      .header-inner,
+      .search-minicard,
+      #registrationForm,
+      .image-container,
+      .top-action {
+        width: min(88vw, 1120px);
+        max-width: 100%;
+      }
+      .header-inner { padding-left: 0; padding-right: 0; }
+      .brand-logo {
+        width: 72px;
+        height: 75px;
+        flex-basis: 72px;
+      }
+      .header-gradient { font-size: 31px; }
+      .clock-bar, .site-name, .menu-name { font-size: 14px; }
+      .tagline { font-size: 13px; }
+      .search-minicard, #registrationForm { padding: 24px; }
+      .search-mini-title { font-size: 20px; }
+      label { font-size: 15px; }
+      input, select, .search-mini-input { min-height: 48px; font-size: 16px; }
+      .se-search-icon { top: 17px; }
+      .search-mini-btn, .submit-3d { min-height: 50px; font-size: 17px; }
+      .se-photo-card.btn-3d { min-height: 92px; padding: 13px 20px; }
+      .se-photo-title { font-size: 19px; }
+      .se-photo-card .photo-label { font-size: 13px; }
+    }
+
 </style>
 </head>
 <body>
 
   <header class="fixed-header">
     <div class="header-inner">
+      <div class="clock-bar" aria-label="Current date and time">
+        <span id="liveDateOnly"></span>
+        <span id="liveTimeOnly"></span>
+      </div>
       <div class="brand-row">
-        <img class="brand-logo" src="./assets/se-shield.svg" alt="Secure Entry SE logo" width="68" height="68" decoding="async">
+        <span class="brand-logo"><img src="./assets/se-shield.svg" alt="Secure Entry SE logo" width="68" height="68" decoding="async"></span>
         <div class="brand-copy">
           <div class="title-width-wrap">
-            <div class="clock-bar" aria-label="Current date and time">
-              <span id="liveDateOnly"></span>
-              <span id="liveTimeOnly"></span>
-            </div>
             <div class="brand-title-row">
               <h2 class="header-gradient">SECURE ENTRY</h2>
             </div>
           </div>
           <div class="tagline">REGISTER.ACCESS.SECURE</div>
-          <div class="brand-meta-row">
-            <div class="site-name">SENSORY</div>
-            <div class="menu-name">DELIVERY | E-HAILING</div>
-          </div>
         </div>
+      </div>
+      <div class="brand-meta-row">
+        <div class="site-name">SENSORY</div>
+        <div class="menu-name">DELIVERY | E-HAILING</div>
       </div>
     </div>
   </header>
 
   <div class="search-minicard">
     <div class="search-mini-title">
-      <span class="search-emoji">🔍</span>
       <span>SEARCH RECORD | SENSORY</span>
     </div>
-    <input id="searchUniversal" type="text" placeholder="MYKAD / PASSPORT / REG.NUM" autocomplete="off" class="search-mini-input" style="font-weight:bold;">
+    <div class="se-search-wrap">
+      <span class="se-search-icon" aria-hidden="true"></span>
+      <input id="searchUniversal" type="text" placeholder="MYKAD / PASSPORT / REG.NUM" autocomplete="off" class="search-mini-input" style="font-weight:bold;">
+    </div>
     <button id="searchButton" class="btn-3d search-mini-btn" type="button" onclick="handleUniversalSearch()">SEARCH</button>
   </div>
 
   <div class="top-action">
-    <button type="button" id="takePhotoBtn" class="btn-3d" onclick="openCamera()">TAKE PHOTO</button>
-    <span class="photo-label">Take a photo of MyKad/Licence</span>
+    <button type="button" id="takePhotoBtn" class="btn-3d se-photo-card" onclick="openCamera()">
+      <span class="se-camera-icon" aria-hidden="true"><span class="se-camera-top"></span><span class="se-camera-body"><span class="se-camera-light"></span><span class="se-lens"></span></span></span>
+      <span class="se-photo-copy"><span class="se-photo-title">TAKE PHOTO</span><span class="photo-label">Take a photo of MyKad/Licence</span></span>
+      <span class="se-photo-arrow" aria-hidden="true"></span>
+    </button>
   </div>
 
   <div class="image-container" id="imageContainer">
@@ -1242,8 +1887,8 @@
     <label for="contact">CONTACT NUMBER</label>
     <div class="phone-container">
       <input type="tel" id="contact" name="contact" required oninput="updateCallLink()" minlength="10" maxlength="15" autocomplete="off" inputmode="numeric" pattern="[0-9]{10,15}">
-      <a id="callBtn" class="call-btn-3d" title="Call this number" style="display:none;" target="_blank">
-        <span>📞</span>
+      <a id="callBtn" class="call-btn-3d" title="Call this number" aria-label="Call this number" style="display:none;" target="_blank">
+        <span class="se-phone-icon" aria-hidden="true"><span class="se-handset"></span></span>
       </a>
     </div>
 
@@ -1277,22 +1922,22 @@
     </select>
 
     <input type="text" id="unitNumber" name="unitNumber" placeholder="UNIT NUMBER" style="display:none; margin-top:10px;">
-    <input type="text" id="otherCategory" name="otherCategory" placeholder="PLEASE SPECIFY" style="display:none; margin-top:10px;">
+    <input type="text" id="otherCategory" name="otherCategory" placeholder="-PLEASE SPECIFY-" style="display:none; margin-top:10px;">
 
     <div id="reasonSection" style="display:none; margin-top:10px;">
       <label for="reasonSelect">REASON</label>
       <select id="reasonSelect" name="reasonSelect">
         <option value="" disabled selected hidden>-PLEASE SELECT-</option>
-        <option value="Block card">Block card</option>
-        <option value="Lost card">Lost card</option>
-        <option value="Forget card">Forget card</option>
-        <option value="Damaged card">Damaged card</option>
-        <option value="Under management process">Under management process</option>
-        <option value="Insufficient card">Insufficient card</option>
-        <option value="Clone card">Clone card</option>
-        <option value="Other">Other</option>
+        <option value="Block card">BLOCK CARD</option>
+        <option value="Lost card">LOST CARD</option>
+        <option value="Forget card">FORGET CARD</option>
+        <option value="Damaged card">DAMAGED CARD</option>
+        <option value="Under management process">UNDER MANAGEMENT PROCESS</option>
+        <option value="Insufficient card">INSUFFICIENT CARD</option>
+        <option value="Clone card">CLONE CARD</option>
+        <option value="Other">OTHER</option>
       </select>
-      <input type="text" id="reasonOther" name="reasonOther" placeholder="PLEASE SPECIFY" style="display:none; margin-top:7px;" required>
+      <input type="text" id="reasonOther" name="reasonOther" placeholder="-PLEASE SPECIFY-" style="display:none; margin-top:7px;" required>
     </div>
 
     <label for="tower">TOWER</label>
@@ -1321,7 +1966,7 @@
 
         <div class="guideline" id="ocrGuideline"></div>
         <canvas id="ocrProbe" width="320" height="240" style="display:none;"></canvas>
-        <button class="close-cam-btn" type="button" onclick="closeCameraModal()">&times;</button>
+        <button class="close-cam-btn" type="button" onclick="closeCameraModal()" aria-label="Close camera">&times;</button>
       </div>
       
       <div id="ocrLivePanel" class="ocr-panel">
@@ -1467,6 +2112,7 @@
 
     // final image (single source of truth for submit)
     let __SE_SUBMIT_PHOTO = "";
+    let __SE_PHOTO_ATTEMPT = 0;
 
     // Global submit/search state
     window.__SE_CLIENT_TXN_ID = null;
@@ -1692,7 +2338,12 @@
     }
 
     function safeSwalFire(options) {
-      if (typeof Swal !== "undefined") return Swal.fire(options);
+      if (typeof Swal !== "undefined") {
+        const customClass = { ...(options.customClass || {}) };
+        const surface = options.toast ? 'se-toast-surface' : 'se-modal-surface';
+        customClass.container = [customClass.container, surface].filter(Boolean).join(' ');
+        return Swal.fire({ ...options, customClass });
+      }
       alert((options.title || "NOTICE") + "\n\n" + (options.text || ""));
       return Promise.resolve({ isConfirmed: true });
     }
@@ -1713,6 +2364,16 @@
       if (!previewImg) return;
       previewImg.src = dataUrl;
       if (imageContainer) imageContainer.style.display = 'block';
+    }
+
+    function discardNoUsablePhoto_(photoAttempt){
+      // Discard only the image belonging to this failed OCR attempt.
+      if (photoAttempt !== __SE_PHOTO_ATTEMPT) return;
+      __SE_SUBMIT_PHOTO = "";
+      if (previewImg) previewImg.src = "#";
+      if (imageContainer) imageContainer.style.display = 'none';
+      const imageInput = document.getElementById('imageInput');
+      if (imageInput) imageInput.value = '';
     }
 
     function drawWatermarkOnCanvas(ctx, w, h){
@@ -2371,7 +3032,7 @@
       if (watermarkOverlay) watermarkOverlay.style.display = '';
       setPreviewOnly(cleanDataUrl);
       __SE_SUBMIT_PHOTO = (watermarkedDataUrl && watermarkedDataUrl.startsWith("data:image")) ? watermarkedDataUrl : "";
-
+      const photoAttempt = ++__SE_PHOTO_ATTEMPT;
       closeCameraModal();
 
       (async () => {
@@ -2420,6 +3081,7 @@
             // Show a small success toast.
             Swal.fire({
               toast: true,
+              customClass: { container: 'se-toast-surface' },
               position: 'top',
               icon: 'success',
               title: 'AUTOFILL SUCCESSFUL',
@@ -2427,19 +3089,28 @@
               timer: 2000
             });
           } else {
-            throw new Error("No usable data was found in the image.");
+            discardNoUsablePhoto_(photoAttempt);
+            const noUsableData = new Error("No usable data was found in the image.");
+            noUsableData.seNoUsableData = true;
+            throw noUsableData;
           }
 
         } catch (err) {
           document.body.style.cursor = 'default';
           console.error("Autofill Error:", err);
           // Show an error notification if autofill fails.
-          Swal.fire({
+          const dialog = Swal.fire({
+            customClass: { container: 'se-modal-surface' },
             icon: 'error',
             title: 'AUTOFILL FAILED',
             text: err.message || 'Please fill in the form manually.',
             confirmButtonText: 'OK'
           });
+          if (err && err.seNoUsableData === true) {
+            dialog.then((r) => {
+              if (r.isConfirmed) openCamera();
+            });
+          }
         }
       })();
     }
@@ -2515,7 +3186,7 @@
           if (watermarkOverlay) watermarkOverlay.style.display = '';
           setPreviewOnly(cleanDataUrl);
           __SE_SUBMIT_PHOTO = (watermarkedDataUrl && watermarkedDataUrl.startsWith("data:image")) ? watermarkedDataUrl : "";
-
+          const photoAttempt = ++__SE_PHOTO_ATTEMPT;
           try {
             document.body.style.cursor = 'progress';
             const res = await fetch(OCR_WORKER_URL, {
@@ -2554,16 +3225,25 @@
             }
 
             if (!result.name && !result.idnum) {
-              throw new Error("No usable data was found in the image.");
+              discardNoUsablePhoto_(photoAttempt);
+              const noUsableData = new Error("No usable data was found in the image.");
+              noUsableData.seNoUsableData = true;
+              throw noUsableData;
             }
           } catch (err) {
             document.body.style.cursor = 'default';
-            Swal.fire({
+            const dialog = Swal.fire({
+              customClass: { container: 'se-modal-surface' },
               icon: 'error',
               title: 'AUTOFILL FAILED',
               text: err.message || 'Please fill in the form manually.',
               confirmButtonText: 'OK'
             });
+            if (err && err.seNoUsableData === true) {
+              dialog.then((r) => {
+                if (r.isConfirmed) openCamera();
+              });
+            }
           }
         };
         img.src = reader.result;
@@ -3085,12 +3765,13 @@
             text: 'Please retake the ID photo.',
             icon: 'warning',
             showCancelButton: true,
+            reverseButtons: true,
             confirmButtonText: 'OK',
             cancelButtonText: 'NO',
             background: 'linear-gradient(135deg, #fff9e6 0%, #ffecb3 45%, #ffd54f 100%)',
             color: '#176B39',
             width: 300,
-            customClass: { popup: 'shadow-2xl px-7 pt-7 pb-6' },
+            customClass: { popup: 'shadow-2xl px-7 pt-7 pb-6 se-record-expired' },
             willOpen: popup => { popup.style.borderRadius = "14px"; }
           }).then((r) => {
 
@@ -3117,6 +3798,7 @@
             text: 'Autofill this form with the existing record details?',
             icon: 'success',
             showCancelButton: true,
+            reverseButtons: true,
             confirmButtonText: 'YES',
             cancelButtonText: 'NO',
             background: 'linear-gradient(135deg, #e9f7ef 0%, #c8efd9 45%, #9fdfbf 100%)',
@@ -3154,6 +3836,7 @@
           text: 'Please proceed with registration.',
           icon: 'warning',
           showCancelButton: true,
+          reverseButtons: true,
           confirmButtonText: 'OK',
           cancelButtonText: 'NO',
           background: 'linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 45%, #81d4fa 100%)',
@@ -3377,6 +4060,7 @@
           try { Swal.close(); } catch (e) {}
           Swal.fire({
             toast: true,
+            customClass: { container: 'se-toast-surface' },
             position: 'top',
             icon: 'warning',
             title: title,
@@ -3709,6 +4393,64 @@
     window.addEventListener('load', syncHeaderOffset);
     window.addEventListener('resize', syncHeaderOffset);
     syncHeaderOffset();
+
+    /* V1.6 typography: fit only the header tagline and the photo instruction. */
+    function seTextWidth_(element) {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return range.getBoundingClientRect().width;
+    }
+
+    function seFitHeaderAndPhotoText_() {
+      const title = document.querySelector('.fixed-header .header-gradient');
+      const tagline = document.querySelector('.fixed-header .tagline');
+      if (title && tagline) {
+        tagline.style.letterSpacing = '';
+        const chars = Array.from(tagline.textContent.trim()).length;
+        const target = seTextWidth_(title);
+        const actual = seTextWidth_(tagline);
+        if (chars > 0 && target > 0 && actual > 0) {
+          let spacing = parseFloat(getComputedStyle(tagline).letterSpacing) || 0;
+          spacing += (target - actual) / chars;
+          tagline.style.letterSpacing = spacing.toFixed(3) + 'px';
+          // Correct for browser subpixel rounding/letter-spacing metrics.
+          const fitted = seTextWidth_(tagline);
+          if (fitted > 0 && Math.abs(fitted - target) > .4) {
+            spacing += (target - fitted) / chars;
+            tagline.style.letterSpacing = spacing.toFixed(3) + 'px';
+          }
+        }
+      }
+
+      const photoLabel = document.querySelector('.se-photo-card .photo-label');
+      if (photoLabel) {
+        photoLabel.style.fontSize = '';
+        const available = photoLabel.getBoundingClientRect().width - .5;
+        const natural = seTextWidth_(photoLabel);
+        if (available > 0 && natural > available) {
+          const preferred = parseFloat(getComputedStyle(photoLabel).fontSize);
+          if (preferred > 0) {
+            const fitted = Math.floor(preferred * available / natural * 100) / 100;
+            if (fitted > 0) photoLabel.style.fontSize = fitted + 'px';
+          }
+        }
+      }
+    }
+
+    let seTextFitFrame_ = 0;
+    function seScheduleTextFit_() {
+      if (seTextFitFrame_) cancelAnimationFrame(seTextFitFrame_);
+      seTextFitFrame_ = requestAnimationFrame(() => {
+        seTextFitFrame_ = 0;
+        seFitHeaderAndPhotoText_();
+      });
+    }
+    window.addEventListener('load', seScheduleTextFit_);
+    window.addEventListener('resize', seScheduleTextFit_);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(seScheduleTextFit_);
+    }
+    seScheduleTextFit_();
   </script>
 </body>
 </html>
